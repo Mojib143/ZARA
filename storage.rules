@@ -1,0 +1,45 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isImageOrVideo() {
+      return request.resource.contentType.matches('image/.*') ||
+             request.resource.contentType.matches('video/.*');
+    }
+
+    match /users/{userId}/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() &&
+        request.auth.uid == userId &&
+        request.resource.size < 25 * 1024 * 1024 &&
+        isImageOrVideo();
+    }
+
+    match /posts/{userId}/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() &&
+        request.auth.uid == userId &&
+        request.resource.size < 50 * 1024 * 1024 &&
+        isImageOrVideo();
+    }
+
+    match /stories/{userId}/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() &&
+        request.auth.uid == userId &&
+        request.resource.size < 30 * 1024 * 1024 &&
+        isImageOrVideo();
+    }
+
+    match /chats/{conversationId}/{userId}/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() &&
+        request.auth.uid == userId &&
+        request.resource.size < 25 * 1024 * 1024 &&
+        isImageOrVideo();
+    }
+  }
+}

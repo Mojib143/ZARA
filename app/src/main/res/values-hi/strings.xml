@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">ZARA</string>
+    <string name="tagline">जुड़ें। साझा करें। अभिव्यक्त करें।</string>
+    <string name="nav_home">होम</string>
+    <string name="nav_explore">एक्सप्लोर</string>
+    <string name="nav_create">बनाएं</string>
+    <string name="nav_reels">रील्स</string>
+    <string name="nav_profile">प्रोफ़ाइल</string>
+    <string name="sign_in_google">Google से जारी रखें</string>
+    <string name="loading">लोड हो रहा है…</string>
+    <string name="retry">पुनः प्रयास करें</string>
+</resources>

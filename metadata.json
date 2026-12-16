@@ -1,0 +1,6 @@
+{
+  "name": "ZARA",
+  "description": "Connect. Share. Express. A modern Android social media application with social feed, stories, reels, real-time messaging, and user profiles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

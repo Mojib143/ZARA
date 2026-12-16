@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZARA Admin Dashboard — Trust, Safety & Analytics</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-badge">Z</div>
+        <div>
+          <h1>ZARA Moderation Console</h1>
+          <p class="subtitle">Connect. Share. Express. • Trust &amp; Safety</p>
+        </div>
+      </div>
+      <div id="auth-controls" class="auth-controls">
+        <span id="admin-email" class="admin-pill hidden"></span>
+        <button id="sign-in-btn" class="btn btn-primary">Sign in with Google</button>
+        <button id="sign-out-btn" class="btn btn-ghost hidden">Sign Out</button>
+      </div>
+    </header>
+
+    <section id="config-banner" class="card config-card hidden">
+      <h3>Firebase Web App Configuration</h3>
+      <p>Paste your Web API Key &amp; App ID from Firebase Console → Project Settings → Your Web App (or deploy via Firebase Hosting to auto-load <code>/__/firebase/init.json</code>).</p>
+      <div class="config-grid">
+        <input id="cfg-api-key" type="text" placeholder="Web API Key (AIza...)" />
+        <input id="cfg-app-id" type="text" placeholder="Web App ID (1:...:web:...)" />
+        <button id="save-cfg-btn" class="btn btn-primary">Connect Project</button>
+      </div>
+    </section>
+
+    <main id="dashboard-content" class="hidden">
+      <section class="stats-grid">
+        <article class="card stat-card">
+          <span class="stat-label">Total Creators</span>
+          <strong id="stat-users" class="stat-value">0</strong>
+        </article>
+        <article class="card stat-card">
+          <span class="stat-label">Active Posts &amp; Reels</span>
+          <strong id="stat-posts" class="stat-value">0</strong>
+        </article>
+        <article class="card stat-card">
+          <span class="stat-label">Pending Reports</span>
+          <strong id="stat-reports" class="stat-value">0</strong>
+        </article>
+        <article class="card stat-card">
+          <span class="stat-label">Suspended Accounts</span>
+          <strong id="stat-suspended" class="stat-value">0</strong>
+        </article>
+      </section>
+
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="reports">Reports Queue</button>
+        <button class="tab-btn" data-tab="users">Users Directory</button>
+        <button class="tab-btn" data-tab="posts">Posts &amp; Reels</button>
+      </nav>
+
+      <section id="tab-reports" class="tab-panel card">
+        <div class="panel-header">
+          <h2>Content Reports</h2>
+          <button id="refresh-btn" class="btn btn-ghost">Refresh</button>
+        </div>
+        <div id="reports-list" class="list-stack"></div>
+      </section>
+
+      <section id="tab-users" class="tab-panel card hidden">
+        <div class="panel-header">
+          <h2>Users &amp; Verification</h2>
+          <input id="user-search" type="search" placeholder="Filter by @username or name…" />
+        </div>
+        <div id="users-list" class="list-stack"></div>
+      </section>
+
+      <section id="tab-posts" class="tab-panel card hidden">
+        <div class="panel-header">
+          <h2>Posts &amp; Reels Moderation</h2>
+        </div>
+        <div id="posts-list" class="list-stack"></div>
+      </section>
+    </main>
+
+    <section id="locked-state" class="card center-state">
+      <h2>Authorized ZARA Administrators Only</h2>
+      <p>Sign in with your verified ZARA administrator Google account to review safety reports, manage creators, and moderate content.</p>
+    </section>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

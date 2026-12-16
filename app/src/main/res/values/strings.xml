@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">ZARA</string>
+    <string name="tagline">Connect. Share. Express.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_create">Create</string>
+    <string name="nav_reels">Reels</string>
+    <string name="nav_profile">Profile</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="loading">Loading…</string>
+    <string name="retry">Retry</string>
+</resources>
